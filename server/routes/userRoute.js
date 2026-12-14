@@ -3,6 +3,6 @@ const { register, login } = require("../controllers/userController");
 const router = express.Router();
 
 router.post('/register',register);
-router.post('/login',login);
+router.put('/login',login);
 
 module.exports = router;
