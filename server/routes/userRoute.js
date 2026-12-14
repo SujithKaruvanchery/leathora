@@ -1,8 +1,9 @@
 const express = require("express");
-const { register, login } = require("../controllers/userController");
+const { register, login, logout } = require("../controllers/userController");
 const router = express.Router();
 
 router.post('/register',register);
 router.put('/login',login);
+router.post('/logout',logout);
 
 module.exports = router;
