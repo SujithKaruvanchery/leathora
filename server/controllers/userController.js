@@ -78,7 +78,7 @@ const login = async (req, res) => {
 
         const token = generateToken(existingUser);
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Login successful",
             token,
             data: {
@@ -96,11 +96,37 @@ const login = async (req, res) => {
 
 const logout = async (req, res) => {
     try {
+
+        if (!token) {
+            return res.status(401).json({
+                message: "User is not logged in"
+            });
+        }
+
+        res.clearCookie("token");
+
         return res.status(200).json({
-            message: "Logout successful"
-        })
+            message: "Logout successful",
+        });
+
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find().select("-password");
+
+        return res.status(200).json({
+            message: "Users fetched successfully",
+            data: users
+        });
+
+    } catch (error) {
+        return res.status(500).json({
             message: error.message
         });
     }
@@ -109,5 +135,6 @@ const logout = async (req, res) => {
 module.exports = {
     register,
     login,
-    logout
+    logout,
+    getUsers
 };
