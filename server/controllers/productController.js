@@ -46,7 +46,7 @@ const createProduct = async (req, res) => {
 
         return res.status(201).json({
             message: "Product created successfully",
-            data:product,
+            data: product,
         });
 
     } catch (error) {
@@ -56,4 +56,25 @@ const createProduct = async (req, res) => {
     }
 }
 
-module.exports = {createProduct}
+const getAllProducts = async (req, res) => {
+    try {
+        const products = await Product.find();
+
+        return res.status(200).json({
+            message: "Products fetched successfully",
+            totalProducts: products.length,
+            data: products,
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message,
+        });
+    }
+};
+
+
+module.exports = {
+    createProduct,
+    getAllProducts
+}
