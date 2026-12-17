@@ -8,7 +8,7 @@ router.put('/login', login);
 router.post('/logout', logout);
 router.get('/', getUsers);
 router.get('/profile', authUser, getUser);
-router.put('/:id', updateUser);
+router.put('/:id', authUser, updateUser);
 router.delete('/:id', deleteUser);
 
 module.exports = router;
