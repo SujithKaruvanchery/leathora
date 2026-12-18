@@ -1,8 +1,9 @@
 const express = require("express");
-const { getAllUsers } = require("../controllers/adminController");
+const { getAllUsers, getSingleUser } = require("../controllers/adminController");
 
 const router = express.Router();
 
-router.get("/get-all-users", getAllUsers);
+router.get("/users", getAllUsers);
+router.get("/user/:id", getSingleUser);
 
 module.exports = router;
