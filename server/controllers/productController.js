@@ -121,10 +121,82 @@ const deleteProduct = async (req, res) => {
     }
 };
 
+
+const updateProduct = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const {
+            name,
+            description,
+            price,
+            category,
+            material,
+            color,
+            sizes,
+            stock,
+            images,
+            sku,
+            isActive,
+        } = req.body;
+
+        const product = await Product.findById(id);
+
+        if (!product) {
+            return res.status(404).json({
+                message: "Product not found",
+            });
+        }
+
+        if (sku && sku !== product.sku) {
+            const existingProduct = await Product.findOne({ sku });
+
+            if (existingProduct) {
+                return res.status(409).json({
+                    message: "SKU already exists",
+                });
+            }
+        }
+
+        const updatedProduct = await Product.findByIdAndUpdate(
+            id,
+            {
+                $set: {
+                    name,
+                    description,
+                    price,
+                    category,
+                    material,
+                    color,
+                    sizes,
+                    stock,
+                    images,
+                    sku,
+                    isActive,
+                },
+            },
+            {
+                new: true,
+                runValidators: true,
+            }
+        );
+
+        return res.status(200).json({
+            message: "Product updated successfully",
+            data: updatedProduct,
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message,
+        });
+    }
+};
+
 module.exports = {
     createProduct,
     getAllProducts,
     getProductById,
-    deleteProduct
-
+    deleteProduct,
+    updateProduct
 }
